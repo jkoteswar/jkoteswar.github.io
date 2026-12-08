@@ -1,6 +1,6 @@
 # Koteswarrao Jamalapuram Portfolio
 
-Futuristic Data Analyst and Generative Artificial Intelligence portfolio built with HTML, CSS, and JavaScript.
+Data Analyst and Generative Artificial Intelligence portfolio built with HTML, CSS, and JavaScript.
 
 ## Sections
 - Hero with animated technology interface
