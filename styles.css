@@ -81,3 +81,10 @@ footer{text-align:center;color:#94a3b8;padding:38px;border-top:1px solid rgba(25
 .eshvika-actions{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 14px}.eshvika-actions button,.eshvika-input button{border:1px solid rgba(103,232,249,.38);background:rgba(255,255,255,.06);color:#e0f2fe;border-radius:999px;padding:9px 13px;font-weight:800;cursor:pointer}
 .eshvika-input{display:flex;gap:8px;padding:14px;border-top:1px solid rgba(255,255,255,.12)}.eshvika-input input{flex:1;min-width:0;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;border-radius:999px;padding:11px 14px;outline:none}.eshvika-input input:focus{border-color:#67e8f9;box-shadow:0 0 0 3px rgba(103,232,249,.16)}
 @media(max-width:600px){.eshvika-orb{right:16px;bottom:16px;width:80px;height:80px}.eshvika-panel{right:16px;bottom:112px}}
+/* Premium 3D Eshvika interface */
+.eshvika-panel{border-radius:30px;background:radial-gradient(circle at 50% 0,rgba(34,211,238,.28),transparent 42%),linear-gradient(160deg,rgba(8,13,32,.96),rgba(49,24,95,.92));box-shadow:0 40px 110px rgba(0,0,0,.62),0 0 55px rgba(34,211,238,.28),inset 0 1px 0 rgba(255,255,255,.22)}
+.eshvika-head{padding:20px 22px;background:linear-gradient(90deg,rgba(103,232,249,.14),rgba(168,85,247,.14))}
+.eshvika-head button{border:1px solid rgba(252,165,165,.75);background:rgba(127,29,29,.68);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:900}
+.eshvika-orb{width:104px;height:104px;transform-style:preserve-3d;box-shadow:0 24px 55px rgba(0,0,0,.45),0 0 48px rgba(34,211,238,.58),inset -18px -22px 38px rgba(2,6,23,.5),inset 14px 14px 28px rgba(255,255,255,.28)}
+.eshvika-core{width:38px;height:38px;background:radial-gradient(circle at 35% 28%,#fff,#cffafe 18%,#67e8f9 42%,#2563eb 78%);box-shadow:inset -10px -12px 22px rgba(2,6,23,.45),0 0 34px #22d3ee}
+.eshvika-msg{box-shadow:0 14px 32px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.16)}

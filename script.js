@@ -33,8 +33,13 @@ function eshvikaAnswer(raw){const q=raw.toLowerCase();eshvikaSay(raw,'user');
  else{eshvikaSay('I can help with his skills, experience, education, projects, resume, GitHub, LinkedIn, and contact details. Please ask me about one of those.','bot',true)}}
 eshvikaOrb.addEventListener('click',eshvikaOpen);
 eshvikaOrb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')eshvikaOpen()});
-document.getElementById('eshvikaClose').addEventListener('click',()=>{speechSynthesis.cancel();eshvikaPanel.classList.remove('open')});
+document.getElementById('eshvikaClose').addEventListener('click',()=>{speechSynthesis.cancel();if(eshvikaRecognition){eshvikaRecognition.onend=null;try{eshvikaRecognition.stop()}catch(e){}eshvikaListening=false}eshvikaPanel.classList.remove('open')});
 document.getElementById('eshvikaSend').addEventListener('click',()=>{const v=eshvikaText.value.trim();if(v){eshvikaText.value='';eshvikaAnswer(v)}});
 eshvikaText.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('eshvikaSend').click()});
 document.querySelectorAll('[data-eshvika]').forEach(b=>b.addEventListener('click',()=>eshvikaAnswer(b.dataset.eshvika)));
 document.getElementById('eshvikaMic').addEventListener('click',()=>{const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Recognition){eshvikaSay('Voice input is not supported in this browser. Please type your question.');return}const rec=new Recognition();rec.lang='en-US';rec.interimResults=false;eshvikaSay('Listening...');rec.onresult=e=>eshvikaAnswer(e.results[0][0].transcript);rec.onerror=()=>eshvikaSay('I could not hear that clearly. Please try again or type your question.');rec.start()});
+
+let eshvikaRecognition=null,eshvikaListening=false;
+function eshvikaListen(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R||eshvikaListening)return;eshvikaRecognition=new R();eshvikaRecognition.lang='en-IN';eshvikaRecognition.continuous=true;eshvikaRecognition.interimResults=false;eshvikaRecognition.onstart=()=>{eshvikaListening=true};eshvikaRecognition.onresult=e=>{const text=e.results[e.results.length-1][0].transcript.trim();if(text)eshvikaAnswer(text)};eshvikaRecognition.onerror=()=>{eshvikaListening=false};eshvikaRecognition.onend=()=>{eshvikaListening=false;if(eshvikaPanel.classList.contains('open'))setTimeout(eshvikaListen,700)};try{eshvikaRecognition.start()}catch(e){eshvikaListening=false}}
+const eshvikaOriginalOpen=eshvikaOpen;eshvikaOpen=function(){eshvikaOriginalOpen();setTimeout(eshvikaListen,500)};
+document.getElementById('eshvikaMic').addEventListener('click',eshvikaListen);
