@@ -43,3 +43,6 @@ let eshvikaRecognition=null,eshvikaListening=false;
 function eshvikaListen(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R||eshvikaListening)return;eshvikaRecognition=new R();eshvikaRecognition.lang='en-IN';eshvikaRecognition.continuous=true;eshvikaRecognition.interimResults=false;eshvikaRecognition.onstart=()=>{eshvikaListening=true};eshvikaRecognition.onresult=e=>{const text=e.results[e.results.length-1][0].transcript.trim();if(text)eshvikaAnswer(text)};eshvikaRecognition.onerror=()=>{eshvikaListening=false};eshvikaRecognition.onend=()=>{eshvikaListening=false;if(eshvikaPanel.classList.contains('open'))setTimeout(eshvikaListen,700)};try{eshvikaRecognition.start()}catch(e){eshvikaListening=false}}
 const eshvikaOriginalOpen=eshvikaOpen;eshvikaOpen=function(){eshvikaOriginalOpen();setTimeout(eshvikaListen,500)};
 document.getElementById('eshvikaMic').addEventListener('click',eshvikaListen);
+
+window.closeEshvikaPanel=function(){try{speechSynthesis.cancel()}catch(e){}try{if(eshvikaRecognition){eshvikaRecognition.onend=null;eshvikaRecognition.stop()}}catch(e){}eshvikaListening=false;eshvikaPanel.classList.remove('open');eshvikaPanel.style.display='none'};
+eshvikaOrb.addEventListener('click',()=>{eshvikaPanel.style.display='flex';setTimeout(eshvikaListen,500)});
