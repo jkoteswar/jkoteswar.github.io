@@ -10,7 +10,10 @@ addEventListener('resize',resize);resize();draw();
 
 const eshvikaOrb=document.getElementById('eshvikaOrb'),eshvikaPanel=document.getElementById('eshvikaPanel'),eshvikaMessages=document.getElementById('eshvikaMessages'),eshvikaText=document.getElementById('eshvikaText');
 let eshvikaGreeted=false;
-function eshvikaSay(text,who='bot',speak=false){const div=document.createElement('div');div.className='eshvika-msg '+who;div.textContent=text;eshvikaMessages.appendChild(div);eshvikaMessages.scrollTop=eshvikaMessages.scrollHeight;if(speak&&'speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=.96;u.pitch=1.05;speechSynthesis.speak(u)}}
+
+function eshvikaFemaleVoice(lang){const voices=speechSynthesis.getVoices();const female=/female|shruti|neerja|zira|aria|jenny|samantha|veena|lekha|kajal|priya|ananya/i;const male=/male|david|ravi|hemant|george|daniel|alex|fred|thomas/i;return voices.find(v=>v.lang.toLowerCase().startsWith(lang)&&female.test(v.name))||voices.find(v=>female.test(v.name)&&!male.test(v.name))||voices.find(v=>v.lang.toLowerCase().startsWith(lang)&&!male.test(v.name))||voices.find(v=>!male.test(v.name))}
+if('speechSynthesis'in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}
+function eshvikaSay(text,who='bot',speak=false){const div=document.createElement('div');div.className='eshvika-msg '+who;div.textContent=text;eshvikaMessages.appendChild(div);eshvikaMessages.scrollTop=eshvikaMessages.scrollHeight;if(speak&&'speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=/[\u0c00-\u0c7f]/.test(text)?'te-IN':'en-IN';u.rate=.95;u.pitch=1.15;const v=eshvikaFemaleVoice(u.lang.slice(0,2));if(v)u.voice=v;speechSynthesis.speak(u)}}
 function eshvikaOpen(){eshvikaPanel.classList.add('open');if(!eshvikaGreeted){eshvikaGreeted=true;eshvikaSay('Hello, I am Eshvika. I can guide you through Koteswarrao Jamalapuram’s skills, experience, projects, resume, and contact details. How may I assist you?', 'bot', true)}eshvikaText.focus()}
 function eshvikaGo(id){document.querySelector(id)?.scrollIntoView({behavior:'smooth'})}
 function eshvikaAnswer(raw){const q=raw.toLowerCase();eshvikaSay(raw,'user');
@@ -30,7 +33,7 @@ function eshvikaAnswer(raw){const q=raw.toLowerCase();eshvikaSay(raw,'user');
  else{eshvikaSay('I can help with his skills, experience, education, projects, resume, GitHub, LinkedIn, and contact details. Please ask me about one of those.','bot',true)}}
 eshvikaOrb.addEventListener('click',eshvikaOpen);
 eshvikaOrb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')eshvikaOpen()});
-document.getElementById('eshvikaClose').addEventListener('click',()=>eshvikaPanel.classList.remove('open'));
+document.getElementById('eshvikaClose').addEventListener('click',()=>{speechSynthesis.cancel();eshvikaPanel.classList.remove('open')});
 document.getElementById('eshvikaSend').addEventListener('click',()=>{const v=eshvikaText.value.trim();if(v){eshvikaText.value='';eshvikaAnswer(v)}});
 eshvikaText.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('eshvikaSend').click()});
 document.querySelectorAll('[data-eshvika]').forEach(b=>b.addEventListener('click',()=>eshvikaAnswer(b.dataset.eshvika)));
