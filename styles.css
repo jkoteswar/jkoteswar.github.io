@@ -159,3 +159,14 @@ footer{color:#93c5fd}
 .chip-a{left:0;top:6%}.chip-b{right:0;top:34%}.chip-c{left:2%;top:38%}.chip-d{right:2%;bottom:34%}
 .kpi-float{right:0;bottom:42%}
 @media(max-width:900px){.storm-stage{min-height:760px}.photo-card{right:18%;width:58%}.dash-card{left:4%;width:84%}}
+
+/* Reel-inspired cosmic orange/blue premium style */
+body{background:#030712}
+body:before{background:radial-gradient(circle at 88% 16%,rgba(255,92,0,.38),transparent 34%),radial-gradient(circle at 10% 10%,rgba(0,140,255,.34),transparent 32%),radial-gradient(circle at 70% 90%,rgba(255,60,0,.2),transparent 36%),linear-gradient(140deg,#020617,#07142e 48%,#160802)}
+h1{font-style:italic;text-transform:uppercase;letter-spacing:-1px}
+h1 span{background:linear-gradient(92deg,#ffb199,#ff6a00 55%,#ff3d00);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 14px 36px rgba(255,106,0,.42))}
+.btn.primary,.nav-btn{background:linear-gradient(135deg,#ffb199,#ff6a00 58%,#ff3d00);color:#1a0800!important;box-shadow:0 18px 48px rgba(255,106,0,.45)}
+.kicker,.hero h2 span{color:#ff8a3c}
+.photo-card{border-color:rgba(255,138,60,.75);box-shadow:0 40px 100px rgba(0,0,0,.65),0 0 70px rgba(255,106,0,.4),0 0 90px rgba(0,140,255,.3)}
+.photo-tag{background:linear-gradient(90deg,#ff6a00,#ff3d00)}
+.chip{border-color:rgba(255,138,60,.6);background:rgba(40,16,2,.8)}
