@@ -290,3 +290,25 @@ a.btn,.project-links a,.contact a,.nav a{position:relative;z-index:10;pointer-ev
 .c-key{color:#f472b6}.c-str{color:#fde68a}.c-fn{color:#7dd3fc}
 .storm-stage{min-height:760px}
 @media(max-width:900px){.storm-stage{min-height:700px}.code-card{bottom:25%}.code-card pre{font-size:12px}}
+
+/* Neat professional developer layout - new theme, no overlap */
+body{background:#0a0f0d;color:#f4f7f5}
+body:before{background:radial-gradient(circle at 86% 8%,rgba(52,211,153,.26),transparent 42%),radial-gradient(circle at 10% 14%,rgba(251,191,36,.14),transparent 38%),linear-gradient(150deg,#070b09 0%,#10201a 52%,#0a0f0d 100%)!important}
+body:after{background-image:linear-gradient(rgba(167,243,208,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(167,243,208,.045) 1px,transparent 1px)!important}
+.nav{border-color:rgba(167,243,208,.34);background:linear-gradient(90deg,rgba(16,32,26,.78),rgba(7,11,9,.82))}
+.logo span,.kicker,.hero h2 span{color:#6ee7b7}
+h1 span,.section-title span{background:linear-gradient(92deg,#ffffff,#a7f3d0 42%,#34d399 72%,#fbbf24);-webkit-background-clip:text;background-clip:text;filter:none}
+.btn.primary,.nav-btn{background:linear-gradient(135deg,#ecfdf5,#6ee7b7 48%,#059669);color:#052e22!important;box-shadow:0 20px 52px rgba(52,211,153,.36)}
+.panel,.metrics div,.process{border-color:rgba(167,243,208,.30);background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(16,32,26,.66));backdrop-filter:blur(22px) saturate(150%)}
+.panel:hover{border-color:rgba(110,231,183,.62);box-shadow:0 34px 92px rgba(0,0,0,.52),0 0 36px rgba(52,211,153,.24)}
+.tags span{color:#d1fae5;border-color:rgba(110,231,183,.44);background:rgba(6,78,59,.42)}
+.project-links a{color:#6ee7b7}
+.metrics strong{background:linear-gradient(90deg,#ffffff,#6ee7b7,#fbbf24);-webkit-background-clip:text;background-clip:text}
+.hero{max-width:1500px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;padding:142px 6vw 80px;overflow:hidden}
+h1{font-size:clamp(44px,6vw,84px)}
+.storm-stage{position:relative;width:100%;max-width:680px;min-height:0;margin:auto;display:flex;flex-direction:column;gap:18px;transform:none!important}
+.photo-card{position:relative;right:auto;left:auto;top:auto;width:100%;aspect-ratio:16/10;border-radius:28px;transform:none;animation:none;border:2px solid rgba(167,243,208,.72);box-shadow:0 36px 96px rgba(0,0,0,.58),0 0 54px rgba(52,211,153,.30)}
+.code-card{position:relative;left:auto;right:auto;bottom:auto;width:100%}
+.dash-card{position:relative;left:auto;right:auto;bottom:auto;width:100%;transform:none;border-color:rgba(167,243,208,.52);background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(16,32,26,.82))}
+.chip,.kpi-float{display:none!important}
+@media(max-width:1000px){.hero{grid-template-columns:1fr;padding:128px 6vw 70px}.storm-stage{max-width:92vw}}
