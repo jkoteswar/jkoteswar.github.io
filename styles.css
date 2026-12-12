@@ -312,3 +312,9 @@ h1{font-size:clamp(44px,6vw,84px)}
 .dash-card{position:relative;left:auto;right:auto;bottom:auto;width:100%;transform:none;border-color:rgba(167,243,208,.52);background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(16,32,26,.82))}
 .chip,.kpi-float{display:none!important}
 @media(max-width:1000px){.hero{grid-template-columns:1fr;padding:128px 6vw 70px}.storm-stage{max-width:92vw}}
+
+/* Name not blocked/cut fix */
+.hero{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);padding-left:5vw;padding-right:5vw}
+.hero-copy{min-width:0;overflow:visible}
+h1{font-size:clamp(40px,5.2vw,72px);line-height:1.02;letter-spacing:-1px;overflow-wrap:break-word}
+@media(max-width:1000px){h1{font-size:clamp(38px,11vw,64px)}}
