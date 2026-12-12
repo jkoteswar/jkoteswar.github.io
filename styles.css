@@ -324,3 +324,7 @@ h1{font-size:clamp(40px,5.2vw,72px);line-height:1.02;letter-spacing:-1px;overflo
 .job ul{margin:16px 0 0;padding-left:22px;line-height:1.85;color:#e7f5ee}
 .job li{margin:8px 0}
 @media(max-width:900px){.about-grid{grid-template-columns:1fr}}
+
+/* Summary landscape full width */
+.about-grid{grid-template-columns:1fr}
+.about-grid .panel{width:100%}
