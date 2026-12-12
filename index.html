@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Koteswarrao Jamalapuram | Data Analyst & Generative AI Portfolio">
 <meta name="twitter:description" content="Portfolio of Koteswarrao Jamalapuram, Data Analyst specializing in Python, SQL, Power BI, Tableau, AWS, Azure, Snowflake, and Generative AI analytics.">
-<link rel="stylesheet" href="styles.css?v=email-button-20261211">
+<link rel="stylesheet" href="styles.css?v=coder-landscape-20261211">
 </head>
 <body>
 <canvas id="particles"></canvas>
@@ -55,6 +55,10 @@
         <svg class="line-chart" viewBox="0 0 320 110" preserveAspectRatio="none"><polyline points="0,92 45,78 90,84 135,52 180,60 225,30 270,38 320,10"/><circle cx="225" cy="30" r="5"/><circle cx="320" cy="10" r="5"/></svg>
         <div class="bars"><i style="--h:38%"></i><i style="--h:55%"></i><i style="--h:46%"></i><i style="--h:72%"></i><i style="--h:64%"></i><i style="--h:92%"></i></div>
       </div>
+      <div class="code-card"><div class="code-head"><span></span><span></span><span></span><b>data_analyst.py</b></div><pre><code><span class="c-key">import</span> pandas <span class="c-key">as</span> pd
+df = pd.read_sql(<span class="c-str">"SELECT * FROM claims"</span>, conn)
+insight = df.groupby(<span class="c-str">"reason"</span>).size()
+<span class="c-fn">print</span>(<span class="c-str">"Top insight:"</span>, insight.idxmax())</code></pre></div>
       <div class="chip chip-a">Python</div><div class="chip chip-b">SQL</div>
       <div class="chip chip-c">Power BI</div><div class="chip chip-d">Tableau</div>
       <div class="kpi-float">KPI DASHBOARDS<br><b>Decision-Ready Insights</b></div>
@@ -211,6 +215,6 @@
 </section>
 
 <footer>© 2026 Koteswarrao Jamalapuram • Data Analyst • Generative Artificial Intelligence • Business Intelligence</footer>
-<script src="script.js?v=email-button-20261211"></script>
+<script src="script.js?v=coder-landscape-20261211"></script>
 </body>
 </html>
